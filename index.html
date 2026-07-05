@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radio Taxi Ciudad Jardín — Pide tu taxi en Cochabamba</title>
+  <meta name="description" content="Pide tu taxi en Cochabamba en menos de un minuto. Llena el formulario y tu pedido va directo a la central por WhatsApp. Radio Taxi Ciudad Jardín, servicio 24 hrs." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lp-stage">
+    <div class="lp-app">
+
+      <!-- Brand head: logo bar -->
+      <header class="lp-brand-head">
+        <div class="lp-brand-logo-plate">
+          <img src="assets/logo-color.png" alt="Radio Taxi Ciudad Jardín" class="lp-brand-logo" />
+        </div>
+        <span class="lp-chip"><span class="lp-chip-dot"></span> 24 hrs</span>
+      </header>
+
+      <!-- Form panel -->
+      <main class="lp-form-wrap">
+        <header class="lp-form-head">
+          <p class="lp-eyebrow">Pide tu taxi</p>
+          <h2 class="lp-display lp-form-title">Un solo paso. Llega rápido.</h2>
+          <p class="lp-form-sub">Llena los datos y tu pedido va directo a la central por WhatsApp.</p>
+        </header>
+
+        <form class="lp-form" id="taxi-form" novalidate>
+          <div class="lp-grid">
+
+            <!-- Nombre -->
+            <div class="lp-field" data-field="cliente">
+              <label class="lp-lbl" for="f-cliente">
+                <span class="lp-lbl-i" aria-hidden="true">👤</span>
+                <span>Tu nombre</span>
+              </label>
+              <input id="f-cliente" name="cliente" class="lp-input" type="text" autocomplete="name"
+                     placeholder="Ej. Juan Pérez" />
+              <div class="lp-help lp-err-msg" data-error hidden></div>
+            </div>
+
+            <!-- Origen -->
+            <div class="lp-field lp-wide" data-field="origen">
+              <label class="lp-lbl" for="f-origen">
+                <span class="lp-lbl-i" aria-hidden="true">📍</span>
+                <span>¿De dónde te recogemos?</span>
+              </label>
+              <textarea id="f-origen" name="origen" rows="2" class="lp-textarea"
+                        placeholder="Av. Heroínas esq. Baptista, frente al Banco Nacional"></textarea>
+              <div class="lp-help" data-hint>Calle + referencia (ej. esquina, color de edificio, frente a…)</div>
+              <div class="lp-help lp-err-msg" data-error hidden></div>
+            </div>
+
+            <!-- Destino -->
+            <div class="lp-field lp-wide" data-field="destino">
+              <label class="lp-lbl" for="f-destino">
+                <span class="lp-lbl-i" aria-hidden="true">🏁</span>
+                <span>¿A dónde vas?</span>
+              </label>
+              <input id="f-destino" name="destino" class="lp-input" type="text"
+                     placeholder="Aeropuerto Jorge Wilstermann" />
+              <div class="lp-help lp-err-msg" data-error hidden></div>
+            </div>
+
+            <!-- ¿Cuándo? -->
+            <div class="lp-field lp-wide" data-field="hora">
+              <label class="lp-lbl" for="f-hora">
+                <span class="lp-lbl-i" aria-hidden="true">🕐</span>
+                <span>¿Cuándo?</span>
+              </label>
+              <div class="lp-when" role="tablist">
+                <button type="button" role="tab" data-mode="now" class="is-on" aria-selected="true">Ahora</button>
+                <button type="button" role="tab" data-mode="schedule" aria-selected="false">Programar</button>
+              </div>
+              <input id="f-hora" name="schedule" class="lp-input" type="datetime-local"
+                     style="margin-top: 8px" hidden />
+              <div class="lp-help" data-hint></div>
+            </div>
+
+            <!-- Detalles -->
+            <div class="lp-field lp-wide" data-field="detalles">
+              <label class="lp-lbl" for="f-detalles">
+                <span class="lp-lbl-i" aria-hidden="true">📝</span>
+                <span>Detalles del viaje</span>
+                <span class="lp-lbl-opt">opcional</span>
+              </label>
+              <textarea id="f-detalles" name="detalles" rows="2" class="lp-textarea"
+                        placeholder="2 pasajeros con equipaje de mano"></textarea>
+              <div class="lp-help" data-hint>Equipaje, mascotas, n.º de pasajeros, etc.</div>
+            </div>
+
+            <!-- Contacto -->
+            <div class="lp-field" data-field="contacto">
+              <label class="lp-lbl" for="f-contacto">
+                <span class="lp-lbl-i" aria-hidden="true">📱</span>
+                <span>Celular de contacto</span>
+              </label>
+              <input id="f-contacto" name="contacto" class="lp-input" type="tel" inputmode="tel"
+                     placeholder="+591 7 001 2345" />
+              <div class="lp-help" data-hint>Para confirmarte el taxi por WhatsApp</div>
+              <div class="lp-help lp-err-msg" data-error hidden></div>
+            </div>
+
+          </div>
+
+          <div class="lp-cta-row">
+            <button type="submit" class="lp-cta" id="lp-submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3a9 9 0 00-7.7 13.7L3 21l4.5-1.2A9 9 0 1012 3zm5.2 12.7c-.2.6-1.2 1.2-1.7 1.3-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1.2-.2.7-.8.8-1 .2-.3.3-.2.6-.1.2.1 1.5.7 1.7.8.3.1.4.2.5.3.1.2.1.7-.1 1.2z" />
+              </svg>
+              <span data-cta-text>Enviar pedido por WhatsApp</span>
+            </button>
+            <div class="lp-cta-hint">Se abre WhatsApp con el mensaje listo.<br />Sin registro, sin app.</div>
+          </div>
+
+          <div class="lp-preview" aria-live="polite">
+            <div class="lp-preview-head">
+              <span class="dot"></span> Esto recibe la central
+            </div>
+            <button type="button" class="lp-preview-copy" id="lp-copy" title="Copiar al portapapeles">Copiar</button>
+            <div class="lp-preview-body" id="lp-preview-body"></div>
+          </div>
+
+          <div class="lp-foot">
+            <span>© Radio Taxi Ciudad Jardín · Cochabamba, Bolivia</span>
+            <span>Servicio 24 hrs · Tarifas según destino</span>
+          </div>
+        </form>
+      </main>
+
+      <!-- Brand body: hero + contact -->
+      <aside class="lp-brand-body">
+        <img src="assets/logo-white.png" alt="" class="lp-brand-bg" />
+
+        <div class="lp-brand-hero">
+          <h1 class="lp-display lp-hero-title">
+            Tu radio<br />móvil de<br /><em>confianza</em>.
+          </h1>
+          <p class="lp-hero-sub">
+            Pide tu taxi en Cochabamba en menos de un minuto. Llena el formulario,
+            mandamos un radio móvil a tu puerta.
+          </p>
+
+          <div class="lp-features">
+            <span class="lp-feat"><span class="lp-feat-i">🌹</span> Choferes verificados</span>
+            <span class="lp-feat"><span class="lp-feat-i">⚡</span> Respuesta inmediata</span>
+            <span class="lp-feat"><span class="lp-feat-i">📍</span> Cochabamba · 24/7</span>
+          </div>
+        </div>
+
+        <div class="lp-brand-foot">
+          <a class="lp-call" href="tel:4241111">
+            <span class="lp-call-label">Número central</span>
+            <span class="lp-call-num lp-num">4241111</span>
+          </a>
+          <div class="lp-social">
+            <a class="lp-social-btn" data-net="facebook" href="https://www.facebook.com/CiudadJardinBolivia" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.25-1.5 1.5-1.5h1.6V4.4c-.3-.05-1.2-.15-2.3-.15-2.3 0-3.8 1.4-3.8 4v2.25H8v3h2.5V21z" />
+              </svg>
+            </a>
+            <a class="lp-social-btn" data-net="instagram" href="https://www.instagram.com/radiotaxiciudadjardinsrl?igsh=MWt3MGxzYjUwb2F6dw==" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a class="lp-social-btn" data-net="whatsapp" href="https://wa.link/lfiskd" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3a9 9 0 00-7.7 13.7L3 21l4.5-1.2A9 9 0 1012 3zm5.2 12.7c-.2.6-1.2 1.2-1.7 1.3-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1.2-.2.7-.8.8-1 .2-.3.3-.2.6-.1.2.1 1.5.7 1.7.8.3.1.4.2.5.3.1.2.1.7-.1 1.2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
