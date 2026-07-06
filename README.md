@@ -55,6 +55,50 @@ python3 -m http.server 4321
 # http://localhost:4321
 ```
 
+## Pruebas
+
+Las pruebas manejan la landing real (`index.html`) en un navegador con
+[Playwright](https://playwright.dev). No hace falta build ni tocar `app.js`:
+el config levanta un servidor estático con Python y corre los casos.
+
+```bash
+pnpm install            # una sola vez
+pnpm run test:install   # baja el navegador Chromium (una sola vez)
+pnpm test               # corre toda la suite
+pnpm run test:ui        # modo interactivo (watch + time-travel)
+pnpm run test:report    # abre el último reporte HTML
+```
+
+| Archivo                     | Rol                                                          |
+| --------------------------- | ----------------------------------------------------------- |
+| `playwright.config.js`      | Sirve la carpeta y define navegador, locale y zona horaria. |
+| `tests/taxi-form.pom.js`    | **Page Object** reutilizable: rellenar, enviar, leer preview y el link de WhatsApp. |
+| `tests/taxi-form.spec.js`   | Casos de comportamiento (validación, preview, envío, copiar).|
+
+### Cómo agregar un caso
+
+Todo caso arranca igual; extendé desde el Page Object:
+
+```js
+const { test, expect } = require('@playwright/test');
+const { TaxiForm } = require('./taxi-form.pom');
+
+test('mi nuevo caso', async ({ page }) => {
+  const form = new TaxiForm(page);
+  await form.goto();
+  await form.fill(TaxiForm.validOrder({ destino: 'Cristo de la Concordia' }));
+  await form.clickSubmit();
+
+  const wa = await form.openedWhatsApp();      // { phone, message }
+  expect(wa.message).toContain('Cristo de la Concordia');
+});
+```
+
+El envío **no** abre WhatsApp de verdad: el Page Object intercepta
+`window.open` antes de que cargue la app y guarda la URL para inspeccionarla.
+Si cambia `OPERATOR_PHONE` en `app.js`, actualizá la constante en
+`tests/taxi-form.pom.js`.
+
 ## Despliegue (Hostinger / WordPress)
 
 Subí los archivos (`index.html`, `styles.css`, `app.js`, `assets/`) a una

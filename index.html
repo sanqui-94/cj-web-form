@@ -26,89 +26,16 @@
 
       <!-- Form panel -->
       <main class="lp-form-wrap">
+        <nav class="lp-tabs" id="lp-tabs" role="tablist" aria-label="Servicios"></nav>
+
         <header class="lp-form-head">
-          <p class="lp-eyebrow">Pide tu taxi</p>
-          <h2 class="lp-display lp-form-title">Un solo paso. Llega rápido.</h2>
-          <p class="lp-form-sub">Llena los datos y tu pedido va directo a la central por WhatsApp.</p>
+          <p class="lp-eyebrow" data-eyebrow>Pide tu taxi</p>
+          <h2 class="lp-display lp-form-title" data-title>Un solo paso. Llega rápido.</h2>
+          <p class="lp-form-sub" data-sub>Llena los datos y tu pedido va directo a la central por WhatsApp.</p>
         </header>
 
         <form class="lp-form" id="taxi-form" novalidate>
-          <div class="lp-grid">
-
-            <!-- Nombre -->
-            <div class="lp-field" data-field="cliente">
-              <label class="lp-lbl" for="f-cliente">
-                <span class="lp-lbl-i" aria-hidden="true">👤</span>
-                <span>Tu nombre</span>
-              </label>
-              <input id="f-cliente" name="cliente" class="lp-input" type="text" autocomplete="name"
-                     placeholder="Ej. Juan Pérez" />
-              <div class="lp-help lp-err-msg" data-error hidden></div>
-            </div>
-
-            <!-- Origen -->
-            <div class="lp-field lp-wide" data-field="origen">
-              <label class="lp-lbl" for="f-origen">
-                <span class="lp-lbl-i" aria-hidden="true">📍</span>
-                <span>¿De dónde te recogemos?</span>
-              </label>
-              <textarea id="f-origen" name="origen" rows="2" class="lp-textarea"
-                        placeholder="Av. Heroínas esq. Baptista, frente al Banco Nacional"></textarea>
-              <div class="lp-help" data-hint>Calle + referencia (ej. esquina, color de edificio, frente a…)</div>
-              <div class="lp-help lp-err-msg" data-error hidden></div>
-            </div>
-
-            <!-- Destino -->
-            <div class="lp-field lp-wide" data-field="destino">
-              <label class="lp-lbl" for="f-destino">
-                <span class="lp-lbl-i" aria-hidden="true">🏁</span>
-                <span>¿A dónde vas?</span>
-              </label>
-              <input id="f-destino" name="destino" class="lp-input" type="text"
-                     placeholder="Aeropuerto Jorge Wilstermann" />
-              <div class="lp-help lp-err-msg" data-error hidden></div>
-            </div>
-
-            <!-- ¿Cuándo? -->
-            <div class="lp-field lp-wide" data-field="hora">
-              <label class="lp-lbl" for="f-hora">
-                <span class="lp-lbl-i" aria-hidden="true">🕐</span>
-                <span>¿Cuándo?</span>
-              </label>
-              <div class="lp-when" role="tablist">
-                <button type="button" role="tab" data-mode="now" class="is-on" aria-selected="true">Ahora</button>
-                <button type="button" role="tab" data-mode="schedule" aria-selected="false">Programar</button>
-              </div>
-              <input id="f-hora" name="schedule" class="lp-input" type="datetime-local"
-                     style="margin-top: 8px" hidden />
-              <div class="lp-help" data-hint></div>
-            </div>
-
-            <!-- Detalles -->
-            <div class="lp-field lp-wide" data-field="detalles">
-              <label class="lp-lbl" for="f-detalles">
-                <span class="lp-lbl-i" aria-hidden="true">📝</span>
-                <span>Detalles del viaje</span>
-                <span class="lp-lbl-opt">opcional</span>
-              </label>
-              <textarea id="f-detalles" name="detalles" rows="2" class="lp-textarea"
-                        placeholder="2 pasajeros con equipaje de mano"></textarea>
-              <div class="lp-help" data-hint>Equipaje, mascotas, n.º de pasajeros, etc.</div>
-            </div>
-
-            <!-- Contacto -->
-            <div class="lp-field" data-field="contacto">
-              <label class="lp-lbl" for="f-contacto">
-                <span class="lp-lbl-i" aria-hidden="true">📱</span>
-                <span>Celular de contacto</span>
-              </label>
-              <input id="f-contacto" name="contacto" class="lp-input" type="tel" inputmode="tel"
-                     placeholder="+591 7 001 2345" />
-              <div class="lp-help" data-hint>Para confirmarte el taxi por WhatsApp</div>
-              <div class="lp-help lp-err-msg" data-error hidden></div>
-            </div>
-
-          </div>
+          <div class="lp-grid" id="lp-grid"></div>
 
           <div class="lp-cta-row">
             <button type="submit" class="lp-cta" id="lp-submit">

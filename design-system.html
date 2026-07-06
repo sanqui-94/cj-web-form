@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Diseño — Radio Taxi Ciudad Jardín</title>
+  <meta name="description" content="Sistema de diseño y guía de estilo de Radio Taxi Ciudad Jardín: tokens de marca, tipografía, color, componentes y patrones." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Brand tokens (mirror of styles.css) ──────────────────── */
+    :root {
+      --blue: #05327d;
+      --blue-dark: #021f54;
+      --blue-darker: #011640;
+      --blue-tint: #e8eef8;
+      --red: #c2112b;
+      --green: #074b26;
+      --green-wa: #25d366;
+      --green-wa-dark: #1ebe5d;
+      --cream: #faf7f1;
+      --ink: #0d1429;
+      --ink2: #475069;
+      --ink3: #8a90a3;
+      --line: #e3e5ec;
+      --warn: #b34c2f;
+
+      --radius-sm: 8px;
+      --radius: 10px;
+      --radius-lg: 12px;
+      --radius-xl: 14px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 14px rgba(37,211,102,0.35);
+      --shadow-lg: 0 6px 20px rgba(0,0,0,0.18);
+
+      --ds-sidebar: 248px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ds-display { font-family: 'Archivo Black', 'Manrope', sans-serif; font-weight: 900; letter-spacing: -0.01em; }
+    a { color: var(--blue); }
+    code {
+      font-family: ui-monospace, 'SF Mono', 'Menlo', monospace;
+      font-size: 0.85em;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--ink);
+    }
+
+    /* ─── Shell ── */
+    .ds-shell { display: grid; grid-template-columns: var(--ds-sidebar) 1fr; min-height: 100vh; }
+
+    /* ─── Sidebar nav ── */
+    .ds-nav {
+      position: sticky; top: 0; align-self: start;
+      height: 100vh; overflow-y: auto;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-dark) 70%, var(--blue-darker) 100%);
+      color: var(--cream);
+      padding: 26px 20px;
+    }
+    .ds-nav-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .ds-nav-plate {
+      background: var(--cream); border-radius: 10px; padding: 8px 10px;
+      display: inline-flex; box-shadow: var(--shadow-lg);
+    }
+    .ds-nav-plate img { height: 30px; width: auto; display: block; }
+    .ds-nav-title { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+    .ds-nav-sub { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.12em; margin: 18px 0 22px; }
+    .ds-nav a {
+      display: block; color: var(--cream); text-decoration: none;
+      font-size: 13.5px; font-weight: 600; padding: 8px 12px; border-radius: 8px;
+      opacity: 0.82; transition: background .15s, opacity .15s;
+    }
+    .ds-nav a:hover { background: rgba(255,255,255,0.1); opacity: 1; }
+    .ds-nav-group { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.5; font-weight: 700; margin: 20px 12px 6px; }
+
+    /* ─── Main ── */
+    .ds-main { padding: 0; min-width: 0; }
+    .ds-hero {
+      background: var(--blue);
+      color: var(--cream);
+      padding: 56px clamp(24px, 5vw, 72px) 48px;
+      position: relative; overflow: hidden;
+    }
+    .ds-hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-wa); margin: 0 0 14px; }
+    .ds-hero h1 { font-size: clamp(34px, 5vw, 58px); line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .ds-hero h1 em { font-style: normal; color: var(--red); }
+    .ds-hero p { font-size: 16px; max-width: 560px; opacity: 0.85; line-height: 1.6; margin: 0; }
+    .ds-hero-meta { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+    .ds-hero-meta div { font-size: 12px; }
+    .ds-hero-meta span { display: block; opacity: 0.55; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; font-size: 10.5px; margin-bottom: 3px; }
+    .ds-hero-meta strong { font-size: 14px; font-weight: 700; }
+
+    .ds-content { padding: 48px clamp(24px, 5vw, 72px) 96px; max-width: 1180px; }
+
+    section { margin-bottom: 72px; scroll-margin-top: 24px; }
+    .ds-sec-head { margin-bottom: 24px; border-bottom: 2px solid var(--line); padding-bottom: 14px; }
+    .ds-sec-num { font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 0.1em; }
+    .ds-sec-head h2 { font-size: clamp(24px, 3vw, 34px); margin: 6px 0 6px; letter-spacing: -0.02em; }
+    .ds-sec-head p { margin: 0; color: var(--ink2); font-size: 15px; max-width: 620px; }
+
+    .ds-subhead { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink3); margin: 32px 0 14px; }
+
+    /* Cards / grids */
+    .ds-grid { display: grid; gap: 16px; }
+    .ds-cols-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .ds-cols-3 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .ds-cols-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+    .ds-card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-xl);
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Color swatches ── */
+    .ds-swatch { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; }
+    .ds-swatch-chip { height: 96px; display: flex; align-items: flex-end; padding: 10px; }
+    .ds-swatch-body { padding: 12px 14px; }
+    .ds-swatch-name { font-size: 13.5px; font-weight: 700; }
+    .ds-swatch-var { font-size: 11.5px; color: var(--ink3); font-family: ui-monospace, monospace; }
+    .ds-swatch-hex { font-size: 12px; color: var(--ink2); font-family: ui-monospace, monospace; margin-top: 2px; text-transform: uppercase; }
+    .ds-swatch-role { font-size: 11.5px; color: var(--ink2); margin-top: 8px; line-height: 1.4; }
+    .ds-onlight { color: var(--ink3); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .ds-ondark { color: rgba(255,255,255,0.8); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── Type scale ── */
+    .ds-type-row { display: flex; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
+    .ds-type-row:last-child { border-bottom: none; }
+    .ds-type-meta { flex: 0 0 150px; font-size: 12px; color: var(--ink3); font-family: ui-monospace, monospace; line-height: 1.5; }
+    .ds-type-sample { flex: 1 1 320px; min-width: 0; }
+
+    /* ── Buttons preview ── */
+    .ds-btn-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--green-wa); color: #fff; border: none;
+      border-radius: var(--radius-lg); padding: 16px 26px;
+      font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: 0.01em;
+      cursor: pointer; transition: background .15s, transform .1s, box-shadow .15s;
+      box-shadow: var(--shadow-md);
+    }
+    .btn-wa:hover { background: var(--green-wa-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37,211,102,0.45); }
+    .btn-wa:active { transform: translateY(0); }
+    .btn-wa:disabled { background: var(--line); color: var(--ink3); cursor: not-allowed; box-shadow: none; }
+
+    .btn-blue {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue); color: var(--cream); border: none;
+      border-radius: var(--radius-lg); padding: 13px 22px;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: background .15s, transform .1s;
+    }
+    .btn-blue:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--ink2); border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm); padding: 8px 14px;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .btn-ghost:hover { background: #f5f6fa; color: var(--ink); border-color: #cfd3df; }
+
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1.5px solid var(--blue); background: rgba(5,50,125,0.06);
+      color: var(--blue); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform .15s, background .15s, color .15s, border-color .15s;
+      text-decoration: none;
+    }
+    .social-btn:hover { transform: translateY(-2px); }
+    .social-btn[data-net="whatsapp"]:hover { background: var(--green-wa); border-color: var(--green-wa); color: #fff; }
+    .social-btn[data-net="facebook"]:hover { background: #1877f2; border-color: #1877f2; color: #fff; }
+    .social-btn[data-net="instagram"]:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: transparent; color: #fff; }
+
+    /* ── Chips ── */
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: var(--blue-tint); color: var(--blue);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .chip-dark {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+    }
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-wa); box-shadow: 0 0 0 3px rgba(37,211,102,0.25); }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+
+    /* ── Form field preview ── */
+    .fld { display: flex; flex-direction: column; gap: 6px; }
+    .fld-lbl { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .fld-opt { font-size: 11px; font-weight: 600; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.1em; margin-left: auto; }
+    .fld-input, .fld-textarea {
+      width: 100%; font: inherit; color: var(--ink);
+      background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; transition: border-color .15s, box-shadow .15s; outline: none;
+    }
+    .fld-input::placeholder, .fld-textarea::placeholder { color: var(--ink3); }
+    .fld-input:focus, .fld-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(5,50,125,0.1); }
+    .fld-input.is-err { border-color: var(--warn); box-shadow: 0 0 0 4px rgba(179,76,47,0.1); }
+    .fld-textarea { resize: vertical; min-height: 72px; line-height: 1.45; }
+    .fld-help { font-size: 12px; color: var(--ink3); }
+    .fld-help.is-err { color: var(--warn); font-weight: 600; }
+
+    .toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--blue-tint); padding: 5px; border-radius: var(--radius-lg); max-width: 320px; }
+    .toggle button {
+      padding: 10px 12px; border-radius: var(--radius-sm); border: none; background: transparent; cursor: pointer;
+      font: inherit; font-weight: 700; font-size: 14px; color: var(--ink2); transition: background .15s, color .15s, box-shadow .15s;
+    }
+    .toggle button.is-on { background: #fff; color: var(--blue); box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(5,50,125,0.08); }
+
+    /* ── Preview / message card ── */
+    .msg {
+      background: #e5f6dc; border: 1.5px solid #c9e8b8;
+      border-radius: var(--radius-xl); padding: 18px 20px; position: relative; max-width: 440px;
+    }
+    .msg-head { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: #2c5e1c; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .msg-head .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-wa); }
+    .msg-body { font-size: 14px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
+
+    /* ── Spacing / radius tokens ── */
+    .ds-token-row { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .ds-token-row:last-child { border-bottom: none; }
+    .ds-token-bar { height: 20px; background: var(--blue); border-radius: 4px; }
+    .ds-token-label { font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--ink2); flex: 0 0 130px; }
+    .ds-radius-demo { display: flex; align-items: center; justify-content: center; height: 72px; background: var(--blue-tint); color: var(--blue); font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; }
+
+    /* Shadow demo */
+    .ds-shadow-box { height: 80px; background: #fff; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 11px; color: var(--ink2); }
+
+    /* Do / Don't */
+    .ds-dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .ds-do, .ds-dont { border-radius: var(--radius-lg); padding: 16px 18px; font-size: 14px; line-height: 1.55; }
+    .ds-do { background: #e5f6dc; border: 1px solid #c9e8b8; }
+    .ds-dont { background: #fbe9e6; border: 1px solid #f0cfc8; }
+    .ds-do b, .ds-dont b { display: block; margin-bottom: 6px; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; }
+    .ds-do b { color: var(--green); }
+    .ds-dont b { color: var(--warn); }
+    .ds-do ul, .ds-dont ul { margin: 0; padding-left: 18px; }
+    .ds-do li, .ds-dont li { margin-bottom: 5px; }
+
+    /* Iconography */
+    .ds-icon-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .ds-icon-cell .glyph { font-size: 26px; }
+    .ds-icon-cell .name { font-size: 11px; color: var(--ink2); text-align: center; }
+
+    /* Logo panels */
+    .ds-logo-panel { border-radius: var(--radius-lg); padding: 28px; display: flex; align-items: center; justify-content: center; min-height: 140px; }
+    .ds-logo-panel img { max-height: 64px; width: auto; }
+    .ds-logo-cream { background: var(--cream); border: 1px solid var(--line); }
+    .ds-logo-blue { background: var(--blue); }
+    .ds-logo-plate { background: var(--cream); padding: 14px 22px; border-radius: 12px; box-shadow: var(--shadow-lg); display: inline-flex; }
+    .ds-logo-plate img { max-height: 48px; }
+
+    .ds-caption { font-size: 12px; color: var(--ink3); margin-top: 8px; }
+
+    footer.ds-foot { border-top: 1px solid var(--line); padding: 28px clamp(24px, 5vw, 72px); color: var(--ink3); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 860px) {
+      .ds-shell { grid-template-columns: 1fr; }
+      .ds-nav { position: static; height: auto; }
+      .ds-type-meta { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-shell">
+
+    <!-- ─── Sidebar ─── -->
+    <nav class="ds-nav">
+      <div class="ds-nav-brand">
+        <span class="ds-nav-plate"><img src="assets/logo-color.png" alt="Radio Taxi Ciudad Jardín" /></span>
+        <span class="ds-nav-title">Ciudad&nbsp;Jardín<br />Design System</span>
+      </div>
+      <p class="ds-nav-sub">v1.0 · 2026</p>
+
+      <div class="ds-nav-group">Fundamentos</div>
+      <a href="#brand">Marca &amp; voz</a>
+      <a href="#logo">Logotipo</a>
+      <a href="#color">Color</a>
+      <a href="#type">Tipografía</a>
+      <a href="#space">Espaciado &amp; radios</a>
+      <a href="#elevation">Elevación</a>
+      <a href="#icons">Iconografía</a>
+
+      <div class="ds-nav-group">Componentes</div>
+      <a href="#buttons">Botones</a>
+      <a href="#chips">Chips &amp; etiquetas</a>
+      <a href="#forms">Campos de formulario</a>
+      <a href="#toggle">Selector (toggle)</a>
+      <a href="#message">Tarjeta de mensaje</a>
+      <a href="#social">Redes sociales</a>
+
+      <div class="ds-nav-group">Guía</div>
+      <a href="#dodont">Buenas prácticas</a>
+    </nav>
+
+    <!-- ─── Main ─── -->
+    <main class="ds-main">
+
+      <header class="ds-hero">
+        <p class="ds-hero-eyebrow">Sistema de diseño</p>
+        <h1 class="ds-display">Radio Taxi<br /><em>Ciudad Jardín</em></h1>
+        <p>La guía de estilo viva del producto: tokens de marca, tipografía, color, componentes y patrones de la landing de pedidos por WhatsApp. Todo lo que ves aquí refleja fielmente <code>styles.css</code>.</p>
+        <div class="ds-hero-meta">
+          <div><span>Ciudad</span><strong>Cochabamba, Bolivia</strong></div>
+          <div><span>Servicio</span><strong>24 horas</strong></div>
+          <div><span>Central</span><strong>4241111</strong></div>
+          <div><span>Canal</span><strong>WhatsApp</strong></div>
+        </div>
+      </header>
+
+      <div class="ds-content">
+
+        <!-- ─── 01 Marca ─── -->
+        <section id="brand">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">01</span>
+            <h2 class="ds-display">Marca &amp; voz</h2>
+            <p>Confianza, cercanía y rapidez. Somos el radio móvil de barrio: profesional pero humano, directo pero cálido.</p>
+          </div>
+          <div class="ds-grid ds-cols-2">
+            <div class="ds-card">
+              <div class="ds-subhead" style="margin-top:0">Personalidad</div>
+              <p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6">Confiable · Cercano · Rápido · Sin fricción. La marca vive del azul institucional con un toque de rosa/rojo (el logo lleva una rosa) y el verde de WhatsApp como color de acción.</p>
+            </div>
+            <div class="ds-card">
+              <div class="ds-subhead" style="margin-top:0">Tono de voz</div>
+              <p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6">Español boliviano, trato de "tú/vos" cálido y frases cortas. Ej: <em>"Un solo paso. Llega rápido."</em> · <em>"Tu radio móvil de confianza."</em> Nada de tecnicismos: hablamos como un vecino que te ayuda.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 02 Logo ─── -->
+        <section id="logo">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">02</span>
+            <h2 class="ds-display">Logotipo</h2>
+            <p>Dos versiones: a color (sobre fondos claros) y en blanco (sobre azul). Sobre superficies oscuras, el logo a color siempre va dentro de una "placa" crema.</p>
+          </div>
+          <div class="ds-grid ds-cols-3">
+            <div>
+              <div class="ds-logo-panel ds-logo-cream"><img src="assets/logo-color.png" alt="Logo a color" /></div>
+              <p class="ds-caption"><code>logo-color.png</code> — sobre crema / blanco</p>
+            </div>
+            <div>
+              <div class="ds-logo-panel ds-logo-blue"><img src="assets/logo-white.png" alt="Logo blanco" /></div>
+              <p class="ds-caption"><code>logo-white.png</code> — sobre azul</p>
+            </div>
+            <div>
+              <div class="ds-logo-panel ds-logo-blue"><span class="ds-logo-plate"><img src="assets/logo-color.png" alt="Logo en placa" /></span></div>
+              <p class="ds-caption">Placa crema — logo a color sobre azul</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 03 Color ─── -->
+        <section id="color">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">03</span>
+            <h2 class="ds-display">Color</h2>
+            <p>Azul institucional como base, rojo para acentos y errores de marca, verde WhatsApp exclusivo para acciones. Los grises de "tinta" ordenan la jerarquía de texto.</p>
+          </div>
+
+          <div class="ds-subhead">Marca</div>
+          <div class="ds-grid ds-cols-4" id="grid-brand"></div>
+
+          <div class="ds-subhead">Acción &amp; acento</div>
+          <div class="ds-grid ds-cols-4" id="grid-action"></div>
+
+          <div class="ds-subhead">Superficie &amp; tinta</div>
+          <div class="ds-grid ds-cols-4" id="grid-ink"></div>
+        </section>
+
+        <!-- ─── 04 Type ─── -->
+        <section id="type">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">04</span>
+            <h2 class="ds-display">Tipografía</h2>
+            <p><strong>Archivo Black</strong> para titulares de impacto (display) y <strong>Manrope</strong> para todo lo demás. Los números usan <code>tabular-nums</code> para alinearse.</p>
+          </div>
+
+          <div class="ds-grid ds-cols-2" style="margin-bottom:28px">
+            <div class="ds-card">
+              <div class="ds-swatch-var">Display</div>
+              <div class="ds-display" style="font-size:34px;line-height:1;margin:8px 0">Archivo Black</div>
+              <p style="margin:0;color:var(--ink2);font-size:13.5px">Titulares, número de central, CTA hero. Peso 900, tracking apretado.</p>
+            </div>
+            <div class="ds-card">
+              <div class="ds-swatch-var">Cuerpo &amp; UI</div>
+              <div style="font-family:'Manrope';font-weight:800;font-size:34px;line-height:1;margin:8px 0">Manrope</div>
+              <p style="margin:0;color:var(--ink2);font-size:13.5px">Cuerpo, etiquetas, campos, botones. Pesos 400 / 500 / 600 / 700 / 800.</p>
+            </div>
+          </div>
+
+          <div class="ds-subhead">Escala tipográfica</div>
+          <div class="ds-card" style="padding:8px 22px">
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Hero title<br>clamp(40–64px) · 900<br>line 0.95</div>
+              <div class="ds-type-sample ds-display" style="font-size:clamp(40px,4.6vw,56px);line-height:0.95;letter-spacing:-0.02em">Tu radio móvil de <em style="font-style:normal;color:var(--red)">confianza</em>.</div>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Section / form title<br>clamp(28–40px) · 900</div>
+              <div class="ds-type-sample ds-display" style="font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.02em">Un solo paso. Llega rápido.</div>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Número central<br>22px · 800 · Archivo</div>
+              <div class="ds-type-sample ds-display" style="font-size:22px;letter-spacing:0.01em">4241111</div>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Eyebrow<br>12px · 700 · 0.14em<br>uppercase · rojo</div>
+              <div class="ds-type-sample"><span class="eyebrow">Pide tu taxi</span></div>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Cuerpo<br>16px · 400 · line 1.5</div>
+              <div class="ds-type-sample">Pide tu taxi en Cochabamba en menos de un minuto. Llena el formulario y mandamos un radio móvil a tu puerta.</div>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Etiqueta campo<br>13px · 700</div>
+              <div class="ds-type-sample" style="font-weight:700;font-size:13px">¿De dónde te recogemos?</div>
+            </div>
+            <div class="ds-type-row">
+              <div class="ds-type-meta">Ayuda / hint<br>12px · 400 · ink3</div>
+              <div class="ds-type-sample" style="font-size:12px;color:var(--ink3)">Calle + referencia (ej. esquina, color de edificio, frente a…)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 05 Spacing ─── -->
+        <section id="space">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">05</span>
+            <h2 class="ds-display">Espaciado &amp; radios</h2>
+            <p>El layout respira con múltiplos suaves. Los radios crecen con la jerarquía del elemento: campos 10px, botones 12px, tarjetas 14px, chips full-pill.</p>
+          </div>
+
+          <div class="ds-subhead">Espaciado base</div>
+          <div class="ds-card" id="space-list"></div>
+
+          <div class="ds-subhead">Radios de borde</div>
+          <div class="ds-grid ds-cols-4" id="radius-list"></div>
+        </section>
+
+        <!-- ─── 06 Elevation ─── -->
+        <section id="elevation">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">06</span>
+            <h2 class="ds-display">Elevación</h2>
+            <p>Sombras suaves y de bajo contraste. La sombra verde del CTA es la única "de color": refuerza la acción principal.</p>
+          </div>
+          <div class="ds-grid ds-cols-3">
+            <div class="ds-card" style="background:var(--blue-tint)">
+              <div class="ds-shadow-box" style="box-shadow:var(--shadow-sm)">shadow-sm</div>
+              <p class="ds-caption">Tarjetas, campos activos</p>
+            </div>
+            <div class="ds-card" style="background:var(--blue-tint)">
+              <div class="ds-shadow-box" style="box-shadow:var(--shadow-lg)">shadow-lg</div>
+              <p class="ds-caption">Placa de logo, elementos flotantes</p>
+            </div>
+            <div class="ds-card" style="background:var(--blue-tint)">
+              <div class="ds-shadow-box" style="box-shadow:var(--shadow-md);color:#1a7a3d">shadow CTA</div>
+              <p class="ds-caption">Sólo el botón de WhatsApp</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 07 Icons ─── -->
+        <section id="icons">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">07</span>
+            <h2 class="ds-display">Iconografía</h2>
+            <p>Emojis como iconos de etiqueta en el formulario (universales, sin peso de assets) y SVG monocromo para acciones y redes. Consistencia por contexto.</p>
+          </div>
+          <div class="ds-subhead">Iconos de campo (emoji)</div>
+          <div class="ds-grid ds-cols-4" id="icon-list"></div>
+        </section>
+
+        <!-- ─── 08 Buttons ─── -->
+        <section id="buttons">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">08</span>
+            <h2 class="ds-display">Botones</h2>
+            <p>El CTA de WhatsApp es la acción principal y única en verde. El azul es secundario; el fantasma (ghost) para acciones menores como "Copiar".</p>
+          </div>
+          <div class="ds-card">
+            <div class="ds-subhead" style="margin-top:0">CTA principal — WhatsApp</div>
+            <div class="ds-btn-row">
+              <button class="btn-wa">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.7L3 21l4.5-1.2A9 9 0 1012 3zm5.2 12.7c-.2.6-1.2 1.2-1.7 1.3-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1.2-.2.7-.8.8-1 .2-.3.3-.2.6-.1.2.1 1.5.7 1.7.8.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+                Enviar pedido por WhatsApp
+              </button>
+              <button class="btn-wa" disabled>Completá los campos</button>
+            </div>
+
+            <div class="ds-subhead">Secundario &amp; fantasma</div>
+            <div class="ds-btn-row">
+              <button class="btn-blue">Pedir taxi</button>
+              <button class="btn-ghost">Copiar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 09 Chips ─── -->
+        <section id="chips">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">09</span>
+            <h2 class="ds-display">Chips &amp; etiquetas</h2>
+            <p>Píldoras para estado ("24 hrs") y eyebrows para categorizar secciones. El punto verde indica servicio activo/en vivo.</p>
+          </div>
+          <div class="ds-grid ds-cols-2">
+            <div class="ds-card">
+              <div class="ds-subhead" style="margin-top:0">Sobre claro</div>
+              <div class="ds-btn-row">
+                <span class="chip"><span class="chip-dot"></span> 24 hrs</span>
+                <span class="chip">Cochabamba</span>
+                <span class="eyebrow">Pide tu taxi</span>
+              </div>
+            </div>
+            <div class="ds-card" style="background:var(--blue)">
+              <div class="ds-subhead" style="margin-top:0;color:rgba(255,255,255,0.6)">Sobre azul</div>
+              <div class="ds-btn-row">
+                <span class="chip chip-dark"><span class="chip-dot"></span> 24 hrs</span>
+                <span class="chip chip-dark">Servicio 24/7</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 10 Forms ─── -->
+        <section id="forms">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">10</span>
+            <h2 class="ds-display">Campos de formulario</h2>
+            <p>Fondo blanco, borde 1.5px, radio 10px. El foco tira azul con halo. Los errores usan el color <code>--warn</code> con mensaje en español.</p>
+          </div>
+          <div class="ds-grid ds-cols-2">
+            <div class="ds-card">
+              <div class="ds-subhead" style="margin-top:0">Estados</div>
+              <div class="fld" style="margin-bottom:18px">
+                <label class="fld-lbl"><span aria-hidden="true">👤</span> Tu nombre</label>
+                <input class="fld-input" type="text" placeholder="Ej. Juan Pérez" />
+                <span class="fld-help">Estado normal · placeholder en ink3</span>
+              </div>
+              <div class="fld" style="margin-bottom:18px">
+                <label class="fld-lbl"><span aria-hidden="true">🏁</span> ¿A dónde vas?</label>
+                <input class="fld-input" type="text" value="Aeropuerto Jorge Wilstermann" style="border-color:var(--blue);box-shadow:0 0 0 4px rgba(5,50,125,0.1)" />
+                <span class="fld-help">Estado foco · borde azul + halo</span>
+              </div>
+              <div class="fld">
+                <label class="fld-lbl"><span aria-hidden="true">📱</span> Celular de contacto</label>
+                <input class="fld-input is-err" type="tel" value="700" />
+                <span class="fld-help is-err">Ingresá un celular de 8 dígitos.</span>
+              </div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-subhead" style="margin-top:0">Con etiqueta opcional &amp; textarea</div>
+              <div class="fld" style="margin-bottom:18px">
+                <label class="fld-lbl"><span aria-hidden="true">📍</span> ¿De dónde te recogemos?</label>
+                <textarea class="fld-textarea" placeholder="Av. Heroínas esq. Baptista, frente al Banco Nacional"></textarea>
+                <span class="fld-help">Calle + referencia (esquina, color de edificio…)</span>
+              </div>
+              <div class="fld">
+                <label class="fld-lbl"><span aria-hidden="true">📝</span> Detalles del viaje <span class="fld-opt">opcional</span></label>
+                <textarea class="fld-textarea" placeholder="2 pasajeros con equipaje de mano"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 11 Toggle ─── -->
+        <section id="toggle">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">11</span>
+            <h2 class="ds-display">Selector (toggle)</h2>
+            <p>Segmento de dos opciones sobre fondo tinte azul. La opción activa flota en blanco con sombra suave. Usado para "Ahora / Programar".</p>
+          </div>
+          <div class="ds-card">
+            <div class="toggle">
+              <button class="is-on">Ahora</button>
+              <button>Programar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 12 Message card ─── -->
+        <section id="message">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">12</span>
+            <h2 class="ds-display">Tarjeta de mensaje</h2>
+            <p>Vista previa de lo que recibe la central. Verde muy claro para evocar el "burbuja de WhatsApp", con botón Copiar fantasma.</p>
+          </div>
+          <div class="msg">
+            <div class="msg-head"><span class="dot"></span> Esto recibe la central</div>
+            <button class="btn-ghost" style="position:absolute;top:12px;right:12px;background:#fff;border-color:#c9e8b8">Copiar</button>
+            <div class="msg-body">🚖 NUEVA SOLICITUD DE TAXI
+👤 Cliente: Juan Pérez
+📍 Origen: Av. Heroínas esq. Baptista
+🏁 Destino: Aeropuerto J. Wilstermann
+📝 Detalles: 2 pasajeros con equipaje
+🕐 Hora: Ahora
+📱 Contacto: +591 7 001 2345</div>
+          </div>
+        </section>
+
+        <!-- ─── 13 Social ─── -->
+        <section id="social">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">13</span>
+            <h2 class="ds-display">Redes sociales</h2>
+            <p>Botones circulares monocromos que adoptan el color de cada red al hover. Facebook · Instagram · WhatsApp.</p>
+          </div>
+          <div class="ds-card">
+            <div class="ds-btn-row">
+              <a class="social-btn" data-net="facebook" href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.25-1.5 1.5-1.5h1.6V4.4c-.3-.05-1.2-.15-2.3-.15-2.3 0-3.8 1.4-3.8 4v2.25H8v3h2.5V21z"/></svg></a>
+              <a class="social-btn" data-net="instagram" href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+              <a class="social-btn" data-net="whatsapp" href="#" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 00-7.7 13.7L3 21l4.5-1.2A9 9 0 1012 3zm5.2 12.7c-.2.6-1.2 1.2-1.7 1.3-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1.2-.2.7-.8.8-1 .2-.3.3-.2.6-.1.2.1 1.5.7 1.7.8.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+            </div>
+            <p class="ds-caption">Pasá el mouse por encima para ver el color de cada red.</p>
+          </div>
+        </section>
+
+        <!-- ─── 14 Do / Don't ─── -->
+        <section id="dodont">
+          <div class="ds-sec-head">
+            <span class="ds-sec-num">14</span>
+            <h2 class="ds-display">Buenas prácticas</h2>
+            <p>Reglas rápidas para mantener la coherencia visual y de marca.</p>
+          </div>
+          <div class="ds-dodont">
+            <div class="ds-do">
+              <b>✓ Hacé</b>
+              <ul>
+                <li>Reservá el verde (<code>--green-wa</code>) sólo para la acción de enviar/contactar.</li>
+                <li>Usá Archivo Black únicamente en titulares y el número de central.</li>
+                <li>Poné el logo a color dentro de placa crema sobre fondos azules.</li>
+                <li>Escribí en español boliviano, cálido y en frases cortas.</li>
+                <li>Mantené halos de foco azules en todos los campos.</li>
+              </ul>
+            </div>
+            <div class="ds-dont">
+              <b>✗ Evitá</b>
+              <ul>
+                <li>No uses verde para botones que no sean el CTA principal.</li>
+                <li>No pongas cuerpos de texto largos en Archivo Black.</li>
+                <li>No coloques el logo a color directo sobre azul (sin placa).</li>
+                <li>No mezcles rojo y verde como acentos en el mismo bloque.</li>
+                <li>No inventes radios: usá los tokens (8/10/12/14px).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="ds-foot">
+        <span>© Radio Taxi Ciudad Jardín · Cochabamba, Bolivia</span>
+        <span>Design System v1.0 · Generado 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // ── Data-driven token rendering ──
+    const colors = {
+      brand: [
+        ['Blue', '--blue', '#05327d', 'Color institucional. Cabecera, foco, enlaces.', 'dark'],
+        ['Blue dark', '--blue-dark', '#021f54', 'Gradiente del panel de marca.', 'dark'],
+        ['Blue darker', '--blue-darker', '#011640', 'Base del gradiente hero.', 'dark'],
+        ['Blue tint', '--blue-tint', '#e8eef8', 'Fondo de toggles y chips claros.', 'light'],
+      ],
+      action: [
+        ['WhatsApp', '--green-wa', '#25d366', 'CTA principal. Acción de enviar.', 'dark'],
+        ['WhatsApp dark', '--green-wa-dark', '#1ebe5d', 'Hover del CTA.', 'dark'],
+        ['Green', '--green', '#074b26', 'Verde de marca (rosa/hoja del logo).', 'dark'],
+        ['Red', '--red', '#c2112b', 'Acento, eyebrows, palabra clave hero.', 'dark'],
+        ['Warn', '--warn', '#b34c2f', 'Errores de validación.', 'dark'],
+      ],
+      ink: [
+        ['Cream', '--cream', '#faf7f1', 'Fondo de página.', 'light'],
+        ['Ink', '--ink', '#0d1429', 'Texto principal.', 'dark'],
+        ['Ink 2', '--ink2', '#475069', 'Texto secundario.', 'dark'],
+        ['Ink 3', '--ink3', '#8a90a3', 'Ayuda, placeholders.', 'dark'],
+        ['Line', '--line', '#e3e5ec', 'Bordes y divisores.', 'light'],
+      ],
+    };
+    function swatch([name, varname, hex, role, mode]) {
+      return `<div class="ds-swatch">
+        <div class="ds-swatch-chip" style="background:${hex}">
+          <span class="ds-on${mode}">${mode === 'dark' ? 'texto claro' : 'texto oscuro'}</span>
+        </div>
+        <div class="ds-swatch-body">
+          <div class="ds-swatch-name">${name}</div>
+          <div class="ds-swatch-var">${varname}</div>
+          <div class="ds-swatch-hex">${hex}</div>
+          <div class="ds-swatch-role">${role}</div>
+        </div>
+      </div>`;
+    }
+    document.getElementById('grid-brand').innerHTML = colors.brand.map(swatch).join('');
+    document.getElementById('grid-action').innerHTML = colors.action.map(swatch).join('');
+    document.getElementById('grid-ink').innerHTML = colors.ink.map(swatch).join('');
+
+    // Spacing
+    const spaces = [
+      ['5px', 5, 'Padding interno de toggles'],
+      ['6px', 6, 'Gap etiqueta ↔ campo'],
+      ['8px', 8, 'Gap fino'],
+      ['12px', 12, 'Padding vertical de campos (--lp-pad)'],
+      ['16px', 16, 'Gap entre columnas'],
+      ['18px', 18, 'Gap de filas del formulario (--lp-gap)'],
+      ['22px', 22, 'Padding de tarjetas'],
+      ['28px', 28, 'Separación entre bloques'],
+      ['44px', 44, 'Padding horizontal del panel de marca'],
+    ];
+    document.getElementById('space-list').innerHTML = spaces.map(([label, px, use]) =>
+      `<div class="ds-token-row">
+        <span class="ds-token-label">${label}</span>
+        <span class="ds-token-bar" style="width:${px * 2}px"></span>
+        <span style="font-size:13px;color:var(--ink2)">${use}</span>
+      </div>`).join('');
+
+    // Radii
+    const radii = [
+      ['8px', '--radius-sm', 'Botones de toggle, ghost'],
+      ['10px', '--radius', 'Campos de formulario'],
+      ['12px', '--radius-lg', 'Botón CTA, chips de placa'],
+      ['14px', '--radius-xl', 'Tarjetas, mensaje'],
+      ['999px', '--radius-pill', 'Chips, botones circulares'],
+    ];
+    document.getElementById('radius-list').innerHTML = radii.map(([px, varname, use]) =>
+      `<div class="ds-swatch">
+        <div class="ds-radius-demo" style="border-radius:${px === '999px' ? '999px' : px};margin:14px;height:64px">${px}</div>
+        <div class="ds-swatch-body" style="padding-top:0">
+          <div class="ds-swatch-var">${varname}</div>
+          <div class="ds-swatch-role">${use}</div>
+        </div>
+      </div>`).join('');
+
+    // Icons
+    const icons = [
+      ['👤', 'Nombre'], ['📍', 'Origen'], ['🏁', 'Destino'], ['🕐', 'Cuándo'],
+      ['📝', 'Detalles'], ['📱', 'Contacto'], ['🚖', 'Solicitud'], ['🌹', 'Choferes'],
+      ['⚡', 'Rapidez'], ['📞', 'Central'],
+    ];
+    document.getElementById('icon-list').innerHTML = icons.map(([g, n]) =>
+      `<div class="ds-icon-cell"><span class="glyph">${g}</span><span class="name">${n}</span></div>`).join('');
+  </script>
+</body>
+</html>
