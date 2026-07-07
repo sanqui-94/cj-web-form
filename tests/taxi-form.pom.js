@@ -20,6 +20,7 @@ class TaxiForm {
     };
     this.submit = page.locator("#lp-submit");
     this.copy = page.locator("#lp-copy");
+    this.clear = page.locator("#lp-clear");
     this.preview = page.locator("#lp-preview-body");
     this.tabs = page.locator(".lp-tabs .lp-tab");
     this.whenNow = page.locator('.lp-when button[data-mode="now"]');

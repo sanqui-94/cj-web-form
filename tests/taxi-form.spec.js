@@ -119,6 +119,7 @@ test.describe('Envío por WhatsApp', () => {
     await form.clickSubmit();
 
     await expect(form.submit).toContainText('¡Pedido enviado!');
+    await expect(form.submit).toHaveClass(/is-sent/);
   });
 });
 
@@ -173,6 +174,40 @@ test.describe('Selector ¿Cuándo?', () => {
     await form.chooseSchedule();
     await expect(form.f.schedule).toBeVisible();
     await expect(form.whenSchedule).toHaveClass(/is-on/);
+  });
+
+  test('con "Ahora" el mensaje dice "ahora (<fecha>)"; programado lleva la fecha sola', async ({ page }) => {
+    const form = new TaxiForm(page);
+    await form.goto();
+
+    expect(await form.previewText()).toMatch(/ahora \(.+\(Bolivia\)\)/);
+
+    await form.fill(TaxiForm.validOrder());
+    await form.clickSubmit();
+    const wa = await form.openedWhatsApp();
+    expect(wa.message).toMatch(/ahora \(.+\(Bolivia\)\)/);
+
+    await form.chooseSchedule();
+    const preview = await form.previewText();
+    expect(preview).not.toContain('ahora (');
+    expect(preview).toContain('(Bolivia)');
+  });
+});
+
+test.describe('Limpiar formulario', () => {
+  test('vacía los campos y restaura el preview con placeholders', async ({ page }) => {
+    const form = new TaxiForm(page);
+    await form.goto();
+    await form.fill(TaxiForm.validOrder());
+    await form.clear.click();
+
+    await expect(form.f.cliente).toHaveValue('');
+    await expect(form.f.origen).toHaveValue('');
+    const preview = await form.previewText();
+    expect(preview).not.toContain('Juan Pérez');
+    expect(preview).toContain('Tu nombre'); // placeholder de vuelta
+
+    expect(await form.lastOpenedUrl()).toBeNull(); // limpiar no envía nada
   });
 });
 

@@ -428,6 +428,7 @@
   var submitBtn = document.getElementById("lp-submit");
   var ctaText = submitBtn.querySelector("[data-cta-text]");
   var copyBtn = document.getElementById("lp-copy");
+  var clearBtn = document.getElementById("lp-clear");
   var eyebrowEl = form.parentNode.querySelector("[data-eyebrow]");
   var titleEl = form.parentNode.querySelector("[data-title]");
   var subEl = form.parentNode.querySelector("[data-sub]");
@@ -440,6 +441,7 @@
   var mode = "now"; // 'now' | 'schedule'
   var touched = {}; // field key -> bool
   var now = new Date();
+  var sentTimer = null; // reverts the "¡Pedido enviado!" button state
 
   // ─── Field rendering ──────────────────────────────────────
   function makeEl(html) {
@@ -576,9 +578,16 @@
     return isNaN(parsed.getTime()) ? now : parsed;
   }
 
+  // "ahora (<fecha>)" when leaving right away, plain date when scheduled
+  function whenValue() {
+    return mode === "now"
+      ? "ahora (" + formatBoliviaDate(now) + ")"
+      : formatBoliviaDate(scheduledDate());
+  }
+
   // ─── Message value for one field ──────────────────────────
   function fieldValue(f) {
-    if (f.type === "when") return formatBoliviaDate(scheduledDate());
+    if (f.type === "when") return whenValue();
     var inp = inputs[f.key];
     if (!inp) return "—";
     if (f.type === "tel") return formatContact(inp.value) || "—";
@@ -609,7 +618,7 @@
       var span = document.createElement("span");
       var val, ph;
       if (f.type === "when") {
-        val = formatBoliviaDate(scheduledDate());
+        val = whenValue();
       } else if (f.type === "tel") {
         val = formatContact(inputs[f.key].value);
         ph = f.previewPh;
@@ -686,6 +695,8 @@
     subEl.textContent = svc.sub;
     ctaText.textContent = svc.cta;
     submitBtn.disabled = false;
+    clearTimeout(sentTimer);
+    submitBtn.classList.remove("is-sent");
 
     // Fields
     grid.textContent = "";
@@ -795,11 +806,18 @@
       encodeURIComponent(buildMessage());
     window.open(url, "_blank", "noopener");
 
-    var sent = active.cta;
+    submitBtn.classList.add("is-sent");
     ctaText.textContent = "¡Pedido enviado!";
-    setTimeout(function () {
-      ctaText.textContent = sent;
+    clearTimeout(sentTimer);
+    sentTimer = setTimeout(function () {
+      submitBtn.classList.remove("is-sent");
+      ctaText.textContent = active.cta;
     }, 4000);
+  });
+
+  // Clear: rebuilding the active service resets fields, errors and CTA state
+  clearBtn.addEventListener("click", function () {
+    buildService(active);
   });
 
   copyBtn.addEventListener("click", function () {
